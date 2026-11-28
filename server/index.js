@@ -82,7 +82,7 @@ const server = http.createServer(async function (req, res) {
   }
 });
 
-server.listen(PORT, '127.0.0.1', function () {
+server.listen(PORT, '0.0.0.0', function () {
   console.log('国际中文智能练习平台已启动：http://127.0.0.1:' + PORT);
   console.log('教师端：http://127.0.0.1:' + PORT + '/teacher');
   console.log('学生端示例：http://127.0.0.1:' + PORT + '/s/CN101');

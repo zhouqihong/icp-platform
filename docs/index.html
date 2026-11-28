@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="nwbsQoaKTrp1JPKR1HEciV">
+<head data-page-node-id="n2xucyOr2HdlmGBpu9n3aE">
+<meta charset="UTF-8" data-page-node-id="gjiqbFJye8BbSxOn7jAbK4">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="ybNN7CfPDha97CbUrt8dlI">
+<title>国际中文智能练习平台 · Chinese Practice Hub</title>
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface-2:#f8fafc; --text:#1f2937; --muted:#64748b;
+  --line:#e2e8f0; --primary:#2563eb; --primary-dark:#1d4ed8; --primary-soft:#eaf1ff;
+  --teal:#0d9488; --teal-soft:#e6f7f4; --amber:#b45309; --amber-soft:#fff5e6;
+  --red:#dc2626; --red-soft:#fef2f2; --green:#059669; --green-soft:#e9f8f2;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary);text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.35}
+.app{min-height:100vh;display:flex}
+.sidebar{width:232px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:20px 18px 16px;border-bottom:1px solid var(--line)}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--teal));color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none}
+.brand-text{bold:false}.brand-text strong{display:block;font-size:15px}.brand-text small{display:block;color:var(--muted);font-size:11px}
+.nav{padding:14px 10px;overflow:auto;flex:1}
+.nav-group{font-size:11px;color:var(--muted);padding:10px 10px 6px;letter-spacing:.08em}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;color:var(--text);font-size:13px;margin-bottom:2px}
+.nav-item:hover{background:var(--surface-2)}
+.nav-item.active{background:var(--primary-soft);color:var(--primary-dark);font-weight:600}
+.side-foot{padding:12px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.side-foot .who{color:var(--text);font-weight:600}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:60px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:20}
+.topbar h1{font-size:16px}
+.topbar .crumb{font-size:12px;color:var(--muted);margin-top:1px}
+.content{padding:24px 26px 60px;max-width:1180px;width:100%;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.pad{padding:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.section-title h2{font-size:16px}
+.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:9px;font-size:13px;font-weight:500;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--primary);color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-dark)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:#fecaca}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:7px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.field label{font-size:12px;font-weight:600;color:#334155}
+.field .hint{font-size:11px;color:var(--muted)}
+input,select,textarea{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+textarea{min-height:86px;resize:vertical}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;background:var(--surface-2);color:var(--muted)}
+.badge.blue{background:var(--primary-soft);color:var(--primary-dark)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.badge.teal{background:var(--teal-soft);color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:10px 12px;background:var(--surface-2);white-space:nowrap}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fbfcff}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar input,.toolbar select{width:auto;min-width:140px}
+.stat{padding:18px}
+.stat .label{font-size:12px;color:var(--muted)}
+.stat .value{font-size:26px;font-weight:700;margin-top:4px}
+.stat .foot{font-size:11px;color:var(--muted);margin-top:2px}
+.notice{background:var(--amber-soft);border:1px solid #fde3b8;color:var(--amber);border-radius:11px;padding:11px 14px;font-size:12px;display:flex;gap:9px;align-items:flex-start;margin-bottom:18px}
+.notice.blue{background:var(--primary-soft);border-color:#cfe0ff;color:var(--primary-dark)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:8px 14px;border:0;background:transparent;font-size:13px;color:var(--muted);border-bottom:2px solid transparent}
+.tab.active{color:var(--primary);border-color:var(--primary);font-weight:600}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty .big{font-size:30px;margin-bottom:8px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.42);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal-mask.show{display:flex}
+.modal{background:var(--surface);border-radius:16px;width:min(760px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,23,42,.2)}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px}
+.modal-body{padding:20px;overflow:auto;flex:1}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:9px}
+.close{border:0;background:transparent;font-size:22px;color:var(--muted);line-height:1}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:200;max-width:90vw}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.spec-table td,.spec-table th{vertical-align:top}
+.spec h3{font-size:15px;margin:22px 0 8px}
+.spec p{margin:6px 0}
+.link-box{display:flex;gap:8px;align-items:center;background:var(--surface-2);border:1px dashed var(--line);border-radius:9px;padding:9px 11px;margin:8px 0}
+.link-box input{font-family:ui-monospace,monospace;font-size:12px;background:#fff}
+.qrow{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--surface-2)}
+.qrow .row>*{flex:1;min-width:130px}
+.qrow .row>select{flex:0 0 110px}
+.hide{display:none!important}
+.chat{display:flex;flex-direction:column;gap:12px;max-height:440px;overflow:auto;padding:4px 2px}
+.bubble{max-width:82%;padding:10px 13px;border-radius:13px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.bubble.agent{background:var(--primary-soft);color:#1e3a8a;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.me{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bubble .meta{font-size:10px;opacity:.75;display:block;margin-bottom:3px}
+.composer{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
+.composer textarea{min-height:46px;max-height:150px}
+.mic{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 12px;font-size:18px;line-height:1}
+.mic.rec{background:var(--red-soft);border-color:#fecaca;color:var(--red)}
+.material{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:15px;line-height:2.1;white-space:pre-wrap}
+.qitem{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.qitem .qt{font-weight:600;margin-bottom:9px}
+.opt{display:flex;gap:8px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer}
+.opt:hover{border-color:var(--primary)}
+.opt input{width:auto}
+.result-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score-ring{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:700;background:conic-gradient(var(--primary) 0deg,var(--primary) 0deg,var(--line) 0deg);position:relative;flex:none}
+.score-ring:after{content:"";position:absolute;inset:8px;background:var(--surface);border-radius:50%}
+.score-ring span{position:relative;z-index:1}
+.bar{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--teal));border-radius:99px}
+.dim{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.dim .name{width:88px;flex:none;font-size:12px}
+.dim .bar{flex:1}
+.dim .num{width:34px;text-align:right;font-size:12px;font-weight:600}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 500px at 50% -10%,#dbeafe 0%,transparent 60%),var(--bg)}
+.login-card{width:min(880px,100%);padding:34px}
+.login-head{text-align:center;margin-bottom:26px}
+.login-head h1{font-size:25px}
+.login-head p{color:var(--muted);margin:7px 0 0}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role-card{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--surface-2);transition:.18s}
+.role-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:var(--shadow)}
+.role-card .ic{font-size:26px;margin-bottom:10px}
+.role-card h3{font-size:16px;margin-bottom:6px}
+.role-card p{font-size:12px;color:var(--muted);min-height:38px;margin:0 0 14px}
+.join-card{width:min(520px,100%);padding:28px}
+.center-note{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.chip{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:3px 8px;font-size:11px;margin:0 5px 5px 0}
+.arch-group{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.arch-head{padding:12px 15px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px}
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+@media(max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .sidebar{width:100%;height:auto;position:static;border-right:0;border-bottom:1px solid var(--line)}
+  .app{display:block}.nav{display:flex;gap:5px;overflow-x:auto;padding:8px 10px}
+  .nav-item{white-space:nowrap;margin:0}.nav-group,.side-foot{display:none}
+  .brand{padding:12px 16px}.topbar{position:static;padding:0 16px;height:54px}
+  .content{padding:16px 14px 50px}
+  .role-grid{grid-template-columns:1fr}
+  table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media(max-width:520px){
+  .g4{grid-template-columns:1fr 1fr}.stat .value{font-size:21px}.content{padding:14px 10px 40px}
+  .topbar{height:auto;min-height:54px;padding:9px 12px;flex-wrap:wrap;gap:7px}
+  .topbar>div:first-child{flex:1 1 100%;min-width:0}
+  .topbar .row{width:100%;justify-content:flex-end}
+}
+</style>
+</head>
+<body data-page-node-id="qsA6DgHVFEB1A1YMi1UxLJ">
+<div class="app" id="app" data-page-node-id="6qU3bgnkwzqQTEFAUXVhLW"></div>
+<div class="modal-mask" id="modal-mask" data-page-node-id="TD7jRrZIvZkDFmaCFOjbhb">
+  <div class="modal" role="dialog" aria-modal="true" data-page-node-id="5Fd9ASkGTSR0ruyjAkoFt3">
+    <div class="modal-head" data-page-node-id="ONcqEfd5WDjcUYdBAoTvE9"><h3 id="modal-title" data-page-node-id="fVQ8NZ8g5CCZT8M2LO33Kc">标题</h3><button class="close" id="modal-close" aria-label="关闭" data-page-node-id="3Dqs87tLcEC6FJzYGRHF4X">×</button></div>
+    <div class="modal-body" id="modal-body" data-page-node-id="VYeEnpKABDEXMdX6KwlLCu"></div>
+    <div class="modal-foot" id="modal-foot" data-page-node-id="FJxHTr32U7gXVk65LiKGZ8"></div>
+  </div>
+</div>
+<div id="toast" role="status" data-page-node-id="HjfmIGhqGFkp1QP2pAAtbt"></div>
+<script>
+(function(){
+'use strict';
+
+/* ============================ 基础工具 ============================ */
+var STORE_KEY='intlChinesePractice.v1';
+var SESS_KEY='intlChineseSession.v1';
+function rootEl(r){return typeof r==='string'?(document.querySelector(r)||document):(r||document)}
+var $=function(s,r){return rootEl(r).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call(rootEl(r).querySelectorAll(s))};
+function uid(p){return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function iso(){return new Date().toISOString()}
+function fmt(v){if(!v)return '—';var d=new Date(v);if(isNaN(d))return '—';return d.toLocaleString('zh-CN',{hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function escAttr(v){return esc(v)}
+function lines(v){return String(v||'').split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean)}
+function splitBy(v,sep){return String(v||'').split(sep||'|').map(function(s){return s.trim()}).filter(Boolean)}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},2400)}
+function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast('链接已复制')},function(){fallback()})}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('链接已复制')}catch(e){toast('复制失败，请手动复制链接')}document.body.removeChild(ta)}
+}
+function typeName(t){return {speaking:'口语对话',reading:'阅读理解',writing:'写作批改'}[t]||t}
+function typeBadge(t){var m={speaking:'teal',reading:'blue',writing:'amber'};return '<span class="badge '+(m[t]||'')+'">'+typeName(t)+'</span>'}
+function statusBadge(s){var m={draft:['','草稿'],published:['green','已发布'],archived:['','已归档'],in_progress:['amber','进行中'],submitted:['green','已提交'],active:['green','生效中'],disabled:['','已停用']};var x=m[s]||['',s];return '<span class="badge '+x[0]+'">'+x[1]+'</span>'}
+function dur(sec){sec=Math.max(0,Math.round(sec||0));return Math.floor(sec/60)+' 分 '+String(sec%60).padStart(2,'0')+' 秒'}
+
+/* ============================ 数据层（本地演示） ============================ */
+function seedDB(){
+  var t='teacher_demo', now=iso();
+  var lessons=[
+    {id:'lesson_1',teacherId:t,code:'L01',title:'第一课：问候与自我介绍',term:'2026 秋季',description:'掌握基本问候语，能完成简短自我介绍。',status:'published',createdAt:now,publishedAt:now},
+    {id:'lesson_2',teacherId:t,code:'L02',title:'第二课：我的校园生活',term:'2026 秋季',description:'围绕校园场景扩展词汇与表达。',status:'published',createdAt:now,publishedAt:now},
+    {id:'lesson_3',teacherId:t,code:'L03',title:'第三课：难忘的旅行（草稿）',term:'2026 秋季',description:'待补充练习材料。',status:'draft',createdAt:now,publishedAt:null}
+  ];
+  var tasks=[
+    {id:'task_s1',lessonId:'lesson_1',type:'speaking',title:'口语：一分钟自我介绍',prompt:'请用中文介绍自己的姓名、国籍、专业，并说说你为什么学习中文。智能体会继续追问，请尽量完整作答。',material:'',requirements:['说出姓名和来自哪个国家','介绍自己的专业或工作','至少回答 3 轮追问'],keywords:['我叫','来自','学习中文'],questions:['你叫什么名字？来自哪个国家？','你现在做什么工作或学习什么专业？','你为什么学习中文？'],targetTurns:3,minChars:0,status:'published',createdAt:now},
+    {id:'task_r1',lessonId:'lesson_1',type:'reading',title:'阅读：小明的上午',prompt:'阅读短文，然后回答问题。可以先看题再读，也可以先读全文。',material:'小明是中山大学的学生。他每天早上七点起床，八点去教室上课。上午他有两节课，一节是汉语课，一节是历史课。下课以后，他常常和朋友一起去图书馆看书。他认为图书馆很安静，是学习的好地方。中午十二点，他和朋友在学校食堂吃饭。',requirements:['通读短文一遍','选择题只能选一个答案','简答题请用自己的话回答'],keywords:[],questions:[
+      {id:'q1',type:'choice',text:'小明上午有几节课？',options:['一节','两节','三节'],answer:'1',explanation:'短文中说“上午他有两节课”。'},
+      {id:'q2',type:'choice',text:'小明下课后常去哪里？',options:['操场','图书馆','电影院'],answer:'1',explanation:'“下课以后，他常常和朋友一起去图书馆看书”。'},
+      {id:'q3',type:'short',text:'请用你自己的话说说：小明为什么喜欢图书馆？',options:[],answer:'',keywords:['安静','学习'],explanation:'答题要点：图书馆安静，适合学习。'}
+    ],targetTurns:0,minChars:0,status:'published',createdAt:now},
+    {id:'task_w1',lessonId:'lesson_2',type:'writing',title:'写作：我的校园的一天',prompt:'请写一篇短文，介绍你在校园里的一天。可以从早上起床写起，说说你去了哪里、做了什么、喜欢什么地方。',material:'',requirements:['不少于 120 个汉字','写出至少 3 个地点或活动','分段写，结构清楚'],keywords:['校园','早上','教室','朋友'],targetTurns:0,minChars:120,status:'published',createdAt:now},
+    {id:'task_s2',lessonId:'lesson_2',type:'speaking',title:'口语：介绍你的校园',prompt:'请向同学介绍你的校园：学校在哪里，你最喜欢哪里，为什么？',material:'',requirements:['说出学校的位置','介绍一个喜欢的地点','说明原因'],keywords:['学校','喜欢','因为'],questions:['你的学校在哪里？','你最喜欢学校的什么地方？','为什么喜欢这里？'],targetTurns:3,minChars:0,status:'published',createdAt:now}
+  ];
+  var students=[
+    {id:'student_1',nickname:'小林',nativeLang:'日语',consent:true,createdAt:now},
+    {id:'student_2',nickname:'安娜',nativeLang:'俄语',consent:true,createdAt:now},
+    {id:'student_3',nickname:'玛丽',nativeLang:'法语',consent:true,createdAt:now}
+  ];
+  var links=[
+    {token:'CN101',taskId:'task_s1',lessonId:'lesson_1',status:'active',expiresAt:null,createdAt:now},
+    {token:'CN102',taskId:'task_r1',lessonId:'lesson_1',status:'active',expiresAt:null,createdAt:now},
+    {token:'CN103',taskId:'task_w1',lessonId:'lesson_2',status:'active',expiresAt:null,createdAt:now},
+    {token:'CN104',taskId:'task_s2',lessonId:'lesson_2',status:'disabled',expiresAt:null,createdAt:now}
+  ];
+  function mk(id,tid,lid,tok,sid,status,score,mins,archived){
+    var t=tasks.filter(function(x){return x.id===tid})[0];
+    var turns=[],answers={},responseText='';
+    if(t.type==='speaking'){
+      turns=[{role:'agent',text:t.questions[0],ts:now}].concat(t.questions.slice(0,status==='submitted'?3:1).map(function(q,i){return {role:'student',text:['我叫小林，来自日本，我学习经济学。','我喜欢我的专业，也喜欢和同学聊天。','因为我想了解中国文化，也想去很多地方。'][i],source:'voice',ts:now}})).concat(status==='submitted'?[{role:'agent',text:t.questions[2],ts:now}]:[]);
+      if(status==='submitted')turns.push({role:'student',text:'我以后想在中国工作，所以我要好好学中文。',source:'voice',ts:now});
+    }else if(t.type==='reading'){answers={q1:'1',q2:'1',q3:'因为图书馆很安静，可以专心学习。'}}
+    else {responseText='早上我七点起床，然后去教室上课。上午我有汉语课，老师很耐心。中午我和朋友一起去食堂吃饭，我们聊了很多有意思的事情。下午我去图书馆看书，那里很安静。我很喜欢我的校园，因为这里有很多友好的老师和同学。';}
+    return {id:id,taskId:tid,lessonId:lid,linkToken:tok,studentId:sid,status:status,startedAt:now,submittedAt:status==='submitted'?now:null,durationSec:mins*60,turns:turns,answers:answers,responseText:responseText,score:score,dimensions:score?{'任务完成':score,'内容丰富':Math.min(100,score+4),'表达流畅':Math.max(60,score-3),'互动回应':score}:null,feedback:score?{summary:'整体完成较好，能够围绕任务要求作答。以下为演示反馈。',strengths:['内容切题，覆盖了主要任务点'],suggestions:['可以适当补充具体细节，让表达更生动']}:null,archived:!!archived,teacherNote:''};
+  }
+  var attempts=[
+    mk('attempt_1','task_s1','lesson_1','CN101','student_1','submitted',86,7,false),
+    mk('attempt_2','task_r1','lesson_1','CN102','student_2','submitted',78,11,false),
+    mk('attempt_3','task_w1','lesson_2','CN103','student_3','submitted',82,18,false),
+    mk('attempt_4','task_s2','lesson_2','CN104','student_1','in_progress',0,3,false),
+    mk('attempt_5','task_s1','lesson_1','CN101','student_2','submitted',91,6,true),
+    mk('attempt_6','task_r1','lesson_1','CN102','student_3','submitted',73,9,true)
+  ];
+  return {version:1,teachers:[{id:t,name:'王老师'}],lessons:lessons,tasks:tasks,students:students,links:links,attempts:attempts};
+}
+function loadDB(){
+  try{var raw=localStorage.getItem(STORE_KEY);if(raw){var d=JSON.parse(raw);if(d&&d.version===1&&Array.isArray(d.attempts))return d}}catch(e){}
+  var d=seedDB();try{localStorage.setItem(STORE_KEY,JSON.stringify(d))}catch(e){}return d;
+}
+function saveDB(){try{localStorage.setItem(STORE_KEY,JSON.stringify(DB))}catch(e){toast('本地存储空间不足，请清理旧数据')}}
+function loadSess(){try{var s=localStorage.getItem(SESS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function saveSess(){try{if(SESSION)localStorage.setItem(SESS_KEY,JSON.stringify(SESSION));else localStorage.removeItem(SESS_KEY)}catch(e){}}
+var DB=loadDB();
+var SESSION=loadSess();
+function teacher(){return DB.teachers.filter(function(x){return x.id===(SESSION&&SESSION.teacherId)})[0]||DB.teachers[0]}
+function studentName(id){var s=DB.students.filter(function(x){return x.id===id})[0];return s?s.nickname:'未知学生'}
+function taskById(id){return DB.tasks.filter(function(x){return x.id===id})[0]}
+function lessonById(id){return DB.lessons.filter(function(x){return x.id===id})[0]}
+function linkByToken(tok){return DB.links.filter(function(x){return x.token===tok})[0]}
+
+/* ============================ 智能体引擎（演示模式） ============================ */
+/* 说明：以下为规则模拟反馈，便于无后端时完整演示交互闭环。
+   正式接入大模型时，应由服务端代理调用模型并替换 evaluate* 函数的返回值，
+   不要在前端存放模型密钥。 */
+function evalSpeaking(task,turns){
+  var texts=turns.filter(function(t){return t.role==='student'}).map(function(t){return t.text||''});
+  var joined=texts.join('');
+  var chars=joined.replace(/\s/g,'').length;
+  var kws=task.keywords||[];
+  var hits=kws.filter(function(k){return joined.indexOf(k)>=0});
+  var coverage=kws.length?hits.length/kws.length:.7;
+  var lenScore=Math.min(1,chars/Math.max(45,(task.targetTurns||3)*28));
+  var unique=new Set(joined.split('')).size/Math.max(1,chars);
+  var dims={
+    '任务完成':Math.round(coverage*60+lenScore*40),
+    '内容丰富':Math.round(Math.min(100,chars/1.4)),
+    '表达流畅':Math.round(Math.min(100,58+unique*85)),
+    '互动回应':Math.round(Math.min(100,texts.length/Math.max(1,task.targetTurns||3)*100))
+  };
+  var score=Math.round(Object.keys(dims).reduce(function(a,k){return a+dims[k]},0)/4);
+  return {score:score,dimensions:dims,feedback:{
+    summary:'你完成了 '+texts.length+' 轮口语互动，共约 '+chars+' 字。以下是演示模式生成的自动反馈。',
+    strengths:['能够围绕任务主题持续作答'+(hits.length?'，并用到了「'+hits.join('、')+'」等表达':'')],
+    suggestions:[coverage<.6?'建议更明确地回应任务要求中的关键词：'+kws.filter(function(k){return hits.indexOf(k)<0}).join('、'):'下一轮可以尝试增加具体例子，让回答更有细节',texts.length<(task.targetTurns||3)?'建议完成全部追问轮次，以获得更完整的口语记录':'可以注意语句之间的连接，例如使用“因为”“所以”“另外”']
+  }};
+}
+function evalReading(task,answers){
+  var right=0,details=[],total=task.questions.length||1;
+  task.questions.forEach(function(q,i){
+    var ok=false;
+    if(q.type==='choice'){ok=String(answers[q.id]==null?'':answers[q.id])===String(q.answer)}
+    else{var txt=String(answers[q.id]||''),kws=q.keywords||[],hit=kws.filter(function(k){return txt.indexOf(k)>=0});ok=txt.replace(/\s/g,'').length>=8&&(!kws.length||hit.length>=Math.ceil(kws.length/2))}
+    if(ok)right++;
+    details.push({q:'第 '+(i+1)+' 题',ok:ok,text:q.explanation||'请回到原文寻找依据。'});
+  });
+  var score=Math.round(right/total*100);
+  return {score:score,dimensions:{'理解准确':score,'文本依据':Math.min(100,score+6),'回答完整':Math.min(100,score+10)},feedback:{
+    summary:'共 '+total+' 题，答对 '+right+' 题。以下为演示模式生成的逐题解析。',
+    strengths:right>0?['能够定位短文中的关键信息']:['已完成全部题目，可以继续练习'],
+    suggestions:[right<total?'错题请回到原文画出对应句子，再对照解析理解':'可以尝试用自己的话复述短文内容，巩固理解']
+  },details:details};
+}
+function evalWriting(task,text){
+  var chars=String(text||'').replace(/\s/g,'').length;
+  var paras=String(text||'').split(/\n+/).filter(function(p){return p.trim()}).length;
+  var kws=task.keywords||[];
+  var hits=kws.filter(function(k){return String(text||'').indexOf(k)>=0});
+  var sentences=(String(text||'').match(/[。！？!?；;]/g)||[]).length;
+  var dims={
+    '内容切题':Math.round(kws.length?hits.length/kws.length*100:80),
+    '篇幅达标':Math.round(Math.min(100,chars/Math.max(1,task.minChars||100)*100)),
+    '结构清晰':Math.round(Math.min(100,paras*38)),
+    '语言准确':Math.round(Math.max(55,Math.min(100,88-(chars/Math.max(1,sentences)-18)*2)))
+  };
+  var score=Math.round(Object.keys(dims).reduce(function(a,k){return a+dims[k]},0)/4);
+  return {score:score,dimensions:dims,feedback:{
+    summary:'本文共 '+chars+' 字，'+paras+' 个自然段。以下是演示模式生成的批改意见。',
+    strengths:[chars>=task.minChars?'篇幅达到任务要求':'内容围绕题目展开'+(hits.length?'，使用了「'+hits.join('、')+'」等词语':'')],
+    suggestions:[chars<(task.minChars||0)?'字数不足，建议补充具体地点、活动和感受':'可以加入更多连接词，如“先、然后、最后、因为”',paras<2?'建议分成 2—3 段，让结构更清楚':'注意个别句子的标点使用']
+  }};
+}
+
+/* ============================ 弹窗与路由 ============================ */
+var modalSave=null,modalOpen=null;
+function openModal(opt){
+  $('#modal-title').textContent=opt.title||'';
+  $('#modal-body').innerHTML=opt.body||'';
+  var foot=$('#modal-foot');foot.innerHTML='';
+  (opt.extraButtons||[]).forEach(function(b){var el=document.createElement('button');el.className='btn '+(b.cls||'');el.textContent=b.label;el.onclick=b.onClick;foot.appendChild(el)});
+  if(opt.saveText!==null){var save=document.createElement('button');save.className='btn primary';save.textContent=opt.saveText||'保存';save.onclick=function(){if(!modalSave||modalSave()!==false)closeModal()};foot.appendChild(save)}
+  modalSave=opt.onSave||null;modalOpen=opt.onOpen||null;
+  $('#modal-mask').classList.add('show');
+  if(modalOpen)modalOpen();
+}
+function closeModal(){$('#modal-mask').classList.remove('show');modalSave=null;modalOpen=null}
+$('#modal-close').onclick=closeModal;
+$('#modal-mask').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+function go(path){location.hash='#/'+path.replace(/^\//,'')}
+function route(){
+  var h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  if(!h)return ['login'];
+  return h.split('/').filter(Boolean);
+}
+var timer=null;
+function render(){
+  if(timer){clearInterval(timer);timer=null}
+  var r=route();
+  if(r[0]==='join')return renderJoin(r[1]||'');
+  if(r[0]==='task')return renderWorkspace(r[1]||'');
+  if(r[0]==='teacher'&&SESSION&&SESSION.role==='teacher'){
+    var v=r[1]||'overview';
+    if(['overview','lessons','tasks','links','records','archive','spec'].indexOf(v)<0)v='overview';
+    return renderTeacher(v,r[2]);
+  }
+  if(SESSION&&SESSION.role==='teacher'){go('teacher/overview');return}
+  renderLogin();
+}
+window.addEventListener('hashchange',render);
+
+/* ============================ 登录 / 入口 ============================ */
+function renderLogin(){
+  $('#app').innerHTML='<div class="login-wrap"><div class="card login-card">'+
+    '<div class="login-head"><div class="brand-mark" style="margin:0 auto 12px">中</div><h1>国际中文智能练习平台</h1><p>口语 · 阅读 · 写作　|　教师发布任务，学生扫码/链接即练</p></div>'+
+    '<div class="role-grid">'+
+      '<div class="role-card"><div class="ic">👩‍🏫</div><h3>教师端</h3><p>创建课次与练习、设置任务要求、生成分享链接、查看并归档每位学生的互动记录。</p><button class="btn primary" id="enter-teacher">进入教师端</button></div>'+
+      '<div class="role-card"><div class="ic">🎓</div><h3>学生端</h3><p>无需注册。点击老师分享的链接，或用任务码进入对应练习，与智能体对话、答题、提交写作。</p><div class="row" style="margin-top:12px"><input id="join-code" placeholder="输入任务码，如 CN101" maxlength="24"><button class="btn teal" id="enter-student">进入练习</button></div></div>'+
+    '</div>'+
+    '<div class="notice" style="margin:22px 0 0"><span>ⓘ</span><div><b>演示版说明</b>：当前版本无需密码，数据保存在本机浏览器中；三类智能体反馈为规则模拟，页面已标注“演示反馈”。正式部署需接入学校账号体系、服务端存储与大模型代理，详见平台说明页。</div></div>'+
+    '</div></div>';
+  $('#enter-teacher').onclick=function(){SESSION={role:'teacher',teacherId:DB.teachers[0].id};saveSess();go('teacher/overview')};
+  $('#enter-student').onclick=function(){var c=$('#join-code').value.trim().toUpperCase();if(!c)return toast('请输入任务码');go('join/'+encodeURIComponent(c))};
+}
+
+/* ============================ 教师端外壳 ============================ */
+var NAV=[['overview','总览','▦'],['lessons','课次管理','▤'],['tasks','练习任务','✎'],['links','分享链接','🔗'],['records','学习记录','◷'],['archive','记录归档','▣'],['spec','平台说明','ⓘ']];
+function shell(active,title,crumb,body){
+  var nav=NAV.map(function(n){return '<a class="nav-item '+(n[0]===active?'active':'')+'" href="#/teacher/'+n[0]+'"><span>'+n[2]+'</span>'+n[1]+'</a>'}).join('');
+  $('#app').innerHTML='<div class="sidebar"><div class="brand"><div class="brand-mark">中</div><div class="brand-text"><strong>国际中文练习平台</strong><small>教师工作台</small></div></div>'+
+    '<div class="nav"><div class="nav-group">教学管理</div>'+nav+'</div>'+
+    '<div class="side-foot"><div class="who">'+esc(teacher().name)+'</div><div style="margin-top:4px"><a href="#/" id="logout">退出登录</a></div></div></div>'+
+    '<div class="main"><div class="topbar"><div><h1>'+esc(title)+'</h1><div class="crumb">教师端 / '+esc(crumb)+'</div></div><div class="small muted">演示数据 · 本地存储</div></div><div class="content">'+body+'</div></div>';
+  $('#logout').onclick=function(e){e.preventDefault();SESSION=null;saveSess();go('')};
+}
+function renderTeacher(v,param){
+  var map={overview:viewOverview,lessons:viewLessons,tasks:viewTasks,links:viewLinks,records:viewRecords,archive:viewArchive,spec:viewSpec};
+  var title={overview:'教学总览',lessons:'课次管理',tasks:'练习任务',links:'分享链接',records:'学习记录',archive:'记录归档',spec:'平台说明'}[v];
+  map[v](title,function(body){shell(v,title,title,body)});
+}
+
+/* ---------- 总览 ---------- */
+function viewOverview(title,out){
+  var published=DB.tasks.filter(function(t){return t.status==='published'}).length;
+  var subs=DB.attempts.filter(function(a){return a.status==='submitted'});
+  var pending=subs.filter(function(a){return !a.teacherNote&&!a.archived}).length;
+  var recent=subs.slice().sort(function(a,b){return (b.submittedAt||'').localeCompare(a.submittedAt||'')}).slice(0,5);
+  var body='<div class="notice blue"><span>📌</span><div><b>三步开始一堂练习课：</b>① 在「课次管理」新建课次 → ② 在「练习任务」创建口语/阅读/写作任务并发布 → ③ 在「分享链接」复制任务码发给学生。学生提交后，记录会自动出现在「学习记录」。</div></div>'+
+  '<div class="grid g4">'+
+    stat('课次数',DB.lessons.length,'其中已发布 '+DB.lessons.filter(function(l){return l.status==='published'}).length+' 次')+
+    stat('已发布任务',published,'口语 / 阅读 / 写作')+
+    stat('参与学生',DB.students.length,'以昵称记录')+
+    stat('待查看提交',pending,'共 '+subs.length+' 份已提交')+
+  '</div>'+
+  '<div class="section-title"><h2>最近提交</h2><a class="small" href="#/teacher/records">查看全部 →</a></div>'+
+  '<div class="card pad" style="padding:0;overflow:hidden">'+(recent.length?'<table><thead><tr><th>学生</th><th>课次</th><th>任务</th><th>提交时间</th><th>分数</th><th></th></tr></thead><tbody>'+recent.map(function(a){return '<tr><td>'+esc(studentName(a.studentId))+'</td><td>'+esc(lessonById(a.lessonId)?lessonById(a.lessonId).code:'—')+'</td><td>'+typeBadge((taskById(a.taskId)||{}).type)+' '+esc((taskById(a.taskId)||{}).title)+'</td><td class="muted small">'+fmt(a.submittedAt)+'</td><td><b>'+a.score+'</b></td><td><button class="btn sm" data-detail="'+a.id+'">查看</button></td></tr>'}).join('')+'</tbody></table>':'<div class="empty">暂无提交记录</div>')+'</div>';
+  out(body);
+  $$('[data-detail]').forEach(function(b){b.onclick=function(){showAttempt(b.getAttribute('data-detail'))}});
+}
+function stat(label,value,foot){return '<div class="card stat"><div class="label">'+esc(label)+'</div><div class="value">'+value+'</div><div class="foot">'+esc(foot)+'</div></div>'}
+
+/* ---------- 课次管理 ---------- */
+function viewLessons(title,out){
+  var body='<div class="toolbar"><div class="section-title" style="margin:0"><h2>按课次组织练习内容</h2></div><button class="btn primary" id="new-lesson">＋ 新建课次</button></div>'+
+  '<div class="grid g3">'+DB.lessons.slice().reverse().map(function(l){
+    var cnt=DB.tasks.filter(function(t){return t.lessonId===l.id}).length;
+    var rec=DB.attempts.filter(function(a){return a.lessonId===l.id&&a.status==='submitted'}).length;
+    return '<div class="card pad"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><span class="badge blue">'+esc(l.code)+'</span> '+statusBadge(l.status)+'</div><div class="row" style="gap:5px"><button class="btn sm" data-edit="'+l.id+'">编辑</button></div></div>'+
+      '<h3 style="margin:12px 0 5px;font-size:15px">'+esc(l.title)+'</h3><div class="small muted">'+esc(l.term)+' · '+esc(l.description||'暂无说明')+'</div>'+
+      '<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)" class="small muted">练习任务 '+cnt+' 项 · 已提交 '+rec+' 份</div>'+
+      '<div class="row" style="margin-top:10px"><button class="btn sm" data-tasks="'+l.id+'">查看任务</button><button class="btn sm" data-rec="'+l.id+'">查看记录</button><button class="btn sm danger" data-del="'+l.id+'">删除</button></div></div>';
+  }).join('')+'</div>';
+  out(body);
+  $('#new-lesson').onclick=function(){lessonForm()};
+  $$('[data-edit]').forEach(function(b){b.onclick=function(){lessonForm(b.getAttribute('data-edit'))}});
+  $$('[data-tasks]').forEach(function(b){b.onclick=function(){go('tasks');setTimeout(function(){var s=$('#filter-lesson');if(s)s.value=b.getAttribute('data-tasks');if(s)s.dispatchEvent(new Event('change'))},60)}});
+  $$('[data-rec]').forEach(function(b){b.onclick=function(){go('records');setTimeout(function(){var s=$('#rec-lesson');if(s)s.value=b.getAttribute('data-rec');if(s)s.dispatchEvent(new Event('change'))},60)}});
+  $$('[data-del]').forEach(function(b){b.onclick=function(){
+    var id=b.getAttribute('data-del'),l=lessonById(id);
+    openModal({title:'删除课次',body:'<p>确认删除「'+esc(l.title)+'」？该课次下的任务与记录也会一并删除，且无法恢复。</p>',saveText:'确认删除',onSave:function(){
+      DB.lessons=DB.lessons.filter(function(x){return x.id!==id});
+      var tids=DB.tasks.filter(function(x){return x.lessonId===id}).map(function(x){return x.id});
+      DB.tasks=DB.tasks.filter(function(x){return x.lessonId!==id});
+      DB.links=DB.links.filter(function(x){return tids.indexOf(x.taskId)<0});
+      DB.attempts=DB.attempts.filter(function(x){return tids.indexOf(x.taskId)<0});
+      saveDB();toast('已删除');render();
+    }});
+  }});
+}
+function lessonForm(id){
+  var l=id?lessonById(id):null;
+  openModal({title:id?'编辑课次':'新建课次',body:
+    '<div class="field"><label>课次编号 *</label><input data-f="code" value="'+escAttr(l?l.code:'L'+String(DB.lessons.length+1).padStart(2,'0'))+'" placeholder="如 L04"><div class="hint">学生看到的课次标识，建议简短易记</div></div>'+
+    '<div class="field"><label>课次名称 *</label><input data-f="title" value="'+escAttr(l?l.title:'')+'" placeholder="如 第四课：在学校的一天"></div>'+
+    '<div class="field"><label>学期 / 班级</label><input data-f="term" value="'+escAttr(l?l.term:'2026 秋季')+'" placeholder="如 2026 秋季 · 初级班"></div>'+
+    '<div class="field"><label>教学目标说明</label><textarea data-f="description" placeholder="用一句话写清本课要练什么">'+esc(l?l.description:'')+'</textarea></div>'+
+    '<div class="field"><label>状态</label><select data-f="status"><option value="draft"'+(l&&l.status==='draft'?' selected':'')+'>草稿</option><option value="published"'+(!l||l.status==='published'?' selected':'')+'>已发布</option></select></div>',
+    onSave:function(){
+      var v={};$$('[data-f]','#modal-body').forEach(function(el){v[el.getAttribute('data-f')]=el.value.trim()});
+      if(!v.code||!v.title)return toast('请填写课次编号和名称'),false;
+      if(id){var x=lessonById(id);Object.keys(v).forEach(function(k){x[k]=v[k]});if(v.status==='published'&&!x.publishedAt)x.publishedAt=iso()}
+      else DB.lessons.push({id:uid('lesson'),teacherId:teacher().id,code:v.code,title:v.title,term:v.term,description:v.description,status:v.status,createdAt:iso(),publishedAt:v.status==='published'?iso():null});
+      saveDB();toast('已保存');render();
+    }});
+}
+
+/* ---------- 任务管理 ---------- */
+function viewTasks(title,out){
+  var filterLesson='';
+  var body='<div class="toolbar"><select id="filter-lesson"><option value="">全部课次</option>'+DB.lessons.map(function(l){return '<option value="'+l.id+'">'+esc(l.code+' '+l.title)+'</option>'}).join('')+'</select>'+
+    '<select id="filter-type"><option value="">全部类型</option><option value="speaking">口语对话</option><option value="reading">阅读理解</option><option value="writing">写作批改</option></select>'+
+    '<span style="flex:1"></span><button class="btn primary" id="new-task">＋ 新建任务</button></div>'+
+    '<div class="card pad" style="padding:0;overflow:hidden"><div id="task-table"></div></div>';
+  out(body);
+  function draw(){
+    var lv=$('#filter-lesson').value,tv=$('#filter-type').value;
+    var list=DB.tasks.filter(function(t){return (!lv||t.lessonId===lv)&&(!tv||t.type===tv)});
+    $('#task-table').innerHTML=list.length?'<table><thead><tr><th>任务名称</th><th>课次</th><th>类型</th><th>状态</th><th>链接</th><th>提交</th><th style="text-align:right">操作</th></tr></thead><tbody>'+list.map(function(t){
+      var l=lessonById(t.lessonId),lk=DB.links.filter(function(x){return x.taskId===t.id});
+      var cnt=DB.attempts.filter(function(a){return a.taskId===t.id&&a.status==='submitted'}).length;
+      return '<tr><td><b>'+esc(t.title)+'</b><div class="tiny muted" style="max-width:320px;white-space:normal">'+esc(t.prompt||'')+'</div></td><td>'+esc(l?l.code:'—')+'</td><td>'+typeBadge(t.type)+'</td><td>'+statusBadge(t.status)+'</td><td>'+(lk.length?'<span class="badge">'+lk.length+' 个</span>':'<span class="tiny muted">未生成</span>')+'</td><td>'+cnt+'</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-edit="'+t.id+'">编辑</button> <button class="btn sm" data-pub="'+t.id+'">'+(t.status==='published'?'下线':'发布')+'</button> <button class="btn sm" data-link="'+t.id+'">链接</button> <button class="btn sm danger" data-del="'+t.id+'">删</button></td></tr>';
+    }).join('')+'</tbody></table>':'<div class="empty"><div class="big">✎</div>暂无任务，点击右上角「新建任务」开始</div>';
+    bind();
+  }
+  function bind(){
+    $$('[data-edit]','#task-table').forEach(function(b){b.onclick=function(){taskForm(b.getAttribute('data-edit'))}});
+    $$('[data-pub]','#task-table').forEach(function(b){b.onclick=function(){var t=taskById(b.getAttribute('data-pub'));t.status=t.status==='published'?'draft':'published';saveDB();toast(t.status==='published'?'任务已发布':'任务已下线');draw()}});
+    $$('[data-link]','#task-table').forEach(function(b){b.onclick=function(){linkPanel(b.getAttribute('data-link'))}});
+    $$('[data-del]','#task-table').forEach(function(b){b.onclick=function(){
+      var id=b.getAttribute('data-del');
+      openModal({title:'删除任务',body:'<p>删除后，该任务的分享链接与互动记录将一并删除，无法恢复。</p>',saveText:'确认删除',onSave:function(){
+        DB.tasks=DB.tasks.filter(function(x){return x.id!==id});DB.links=DB.links.filter(function(x){return x.taskId!==id});DB.attempts=DB.attempts.filter(function(x){return x.taskId!==id});saveDB();toast('已删除');draw();
+      }});
+    }});
+  }
+  $('#filter-lesson').onchange=draw;$('#filter-type').onchange=draw;
+  $('#new-task').onclick=function(){taskForm()};
+  draw();
+}
+function taskForm(id){
+  var t=id?taskById(id):null;
+  if(!DB.lessons.length)return toast('请先创建一个课次');
+  var qRows=(t&&t.type==='reading')?t.questions.map(qRowHtml).join(''):'';
+  var body='<div class="grid g2">'+
+    '<div class="field"><label>所属课次 *</label><select data-f="lessonId">'+DB.lessons.map(function(l){return '<option value="'+l.id+'"'+(t&&t.lessonId===l.id?' selected':'')+'>'+esc(l.code+' '+l.title)+'</option>'}).join('')+'</select></div>'+
+    '<div class="field"><label>任务类型 *</label><select data-f="type" id="task-type"><option value="speaking"'+(t&&t.type==='speaking'?' selected':'')+'>口语对话</option><option value="reading"'+(t&&t.type==='reading'?' selected':'')+'>阅读理解</option><option value="writing"'+(t&&t.type==='writing'?' selected':'')+'>写作批改</option></select></div></div>'+
+    '<div class="field"><label>任务名称 *</label><input data-f="title" value="'+escAttr(t?t.title:'')+'" placeholder="如 口语：自我介绍"></div>'+
+    '<div class="field"><label>任务说明 / 题干 *</label><textarea data-f="prompt" placeholder="告诉学生要做什么">'+esc(t?t.prompt:'')+'</textarea></div>'+
+    '<div class="field" data-sec="reading"><label>阅读材料（阅读理解任务必填）</label><textarea data-f="material" style="min-height:130px" placeholder="粘贴短文或对话文本">'+esc(t?t.material:'')+'</textarea></div>'+
+    '<div class="field"><label>任务要求（每行一条）</label><textarea data-f="requirements" placeholder="每行写一条，学生端会逐条显示">'+esc(t?lines(t&&t.requirements).join('\n'):'')+'</textarea></div>'+
+    '<div class="field" data-sec="speaking"><label>智能体追问问题（每行一个，口语任务）</label><textarea data-f="questionsText" placeholder="每行一个问题">'+esc(t&&t.type==='speaking'?lines(t.questions).join('\n'):'你叫什么名字？来自哪里？\n你为什么学习中文？\n你平时有什么爱好？')+'</textarea></div>'+
+    '<div id="qbuilder-sec" data-sec="reading" class="hide"><label style="font-size:12px;font-weight:600">阅读理解题</label><div class="hint small" style="margin:4px 0 10px">选择题填写选项（用 | 分隔）和正确答案序号（从 0 开始）；简答题填写得分关键词。</div><div id="qbuilder">'+qRows+'</div><button type="button" class="btn sm" id="add-q">＋ 添加题目</button></div>'+
+    '<div class="grid g2" style="margin-top:14px"><div class="field" data-sec="speaking"><label>目标互动轮次</label><input data-f="targetTurns" type="number" min="1" max="12" value="'+escAttr(t?t.targetTurns:3)+'"></div>'+
+    '<div class="field" data-sec="writing"><label>最低字数（汉字）</label><input data-f="minChars" type="number" min="0" value="'+escAttr(t?t.minChars:120)+'"></div></div>'+
+    '<div class="field"><label>评分关键词（用 | 分隔，可留空）</label><input data-f="keywordsText" value="'+escAttr(t&&t.keywords?t.keywords.join('|'):'')+'" placeholder="如 我叫|来自|专业"><div class="hint">演示反馈会统计这些关键词的覆盖情况；接入真实智能体后由模型综合评分。</div></div>'+
+    '<div class="field"><label>状态</label><select data-f="status"><option value="draft"'+(t&&t.status==='draft'?' selected':'')+'>草稿（学生不可进入）</option><option value="published"'+(!t||t.status==='published'?' selected':'')+'>已发布</option></select></div>';
+  openModal({title:id?'编辑任务':'新建任务',body:body,saveText:'保存任务',
+    onOpen:function(){
+      function toggle(){var ty=$('#task-type').value;$$('[data-sec]','#modal-body').forEach(function(el){el.classList.toggle('hide',el.getAttribute('data-sec')!==ty)})}
+      $('#task-type').onchange=toggle;toggle();
+      $('#add-q').onclick=function(){$('#qbuilder').insertAdjacentHTML('beforeend',qRowHtml({id:uid('q'),type:'choice',text:'',options:'',answer:'0',keywords:'',explanation:''}))};
+      $('#qbuilder').addEventListener('click',function(e){if(e.target&&e.target.getAttribute('data-act')==='del-q')e.target.closest('.qrow').remove()});
+    },
+    onSave:function(){
+      var v={};$$('[data-f]','#modal-body').forEach(function(el){v[el.getAttribute('data-f')]=el.value.trim()});
+      if(!v.title||!v.prompt)return toast('请填写任务名称和说明'),false;
+      var type=v.type;
+      if(type==='reading'&&!v.material)return toast('阅读理解任务需要填写阅读材料'),false;
+      var questions=[];
+      if(type==='speaking')questions=lines(v.questionsText);
+      if(type==='reading'){
+        $$('.qrow','#qbuilder').forEach(function(row,idx){
+          var g=function(k){var el=row.querySelector('[data-q="'+k+'"]');return el?el.value.trim():''};
+          questions.push({id:g('id')||uid('q'),type:g('type')||'choice',text:g('text')||('第 '+(idx+1)+' 题'),options:splitBy(g('options')),answer:g('answer'),keywords:splitBy(g('keywords')),explanation:g('explanation')});
+        });
+        if(!questions.length)return toast('请至少添加一道阅读题'),false;
+      }
+      var obj={lessonId:v.lessonId,type:type,title:v.title,prompt:v.prompt,material:type==='reading'?v.material:'',requirements:lines(v.requirements),keywords:splitBy(v.keywordsText),questions:questions,targetTurns:parseInt(v.targetTurns||'3',10)||3,minChars:parseInt(v.minChars||'0',10)||0,status:v.status};
+      if(id){var x=taskById(id);Object.keys(obj).forEach(function(k){x[k]=obj[k]})}
+      else DB.tasks.push(Object.assign({id:uid('task'),createdAt:iso()},obj));
+      saveDB();toast('已保存');render();
+    }});
+}
+function qRowHtml(q){
+  return '<div class="qrow"><div class="row"><select data-q="type"><option value="choice"'+(q.type==='choice'?' selected':'')+'>选择题</option><option value="short"'+(q.type==='short'?' selected':'')+'>简答题</option></select>'+
+    '<input data-q="text" value="'+escAttr(q.text||'')+'" placeholder="题干" style="flex:2">'+
+    '<button type="button" class="btn sm danger" data-act="del-q">删除</button></div>'+
+    '<div class="row" style="margin-top:8px"><input data-q="options" value="'+escAttr((q.options||[]).join('|'))+'" placeholder="选项：A|B|C（选择题）">'+
+    '<input data-q="answer" value="'+escAttr(q.answer||'')+'" placeholder="正确序号 0/1/2">'+
+    '<input data-q="keywords" value="'+escAttr((q.keywords||[]).join('|'))+'" placeholder="得分关键词 A|B（简答题）"></div>'+
+    '<div class="row" style="margin-top:8px"><input data-q="explanation" value="'+escAttr(q.explanation||'')+'" placeholder="解析 / 反馈说明" style="flex:1"><input data-q="id" value="'+escAttr(q.id||'')+'" class="hide"></div></div>';
+}
+
+/* ---------- 分享链接 ---------- */
+function shareUrl(token){
+  var base=location.href.split('#')[0];
+  return base+'#/join/'+encodeURIComponent(token);
+}
+function linkPanel(taskId){
+  var t=taskById(taskId);
+  if(!t)return toast('任务不存在');
+  var code='CN'+String(Math.floor(100+Math.random()*900));
+  while(linkByToken(code))code='CN'+String(Math.floor(100+Math.random()*900));
+  DB.links.push({token:code,taskId:t.id,lessonId:t.lessonId,status:'active',expiresAt:null,createdAt:iso()});saveDB();
+  openModal({title:'为任务生成链接',body:'<p class="small muted">任务：'+esc(t.title)+'</p><p class="small muted">把下面任意一种方式发给学生即可。任务码可让学生在学生端直接输入。</p><div class="link-box"><input id="new-link" readonly value="'+escAttr(shareUrl(code))+'"><button class="btn sm" id="cp1">复制</button></div><p style="margin:14px 0 4px"><b>任务码：</b></p><div class="link-box"><input id="new-code" readonly value="'+code+'"><button class="btn sm" id="cp2">复制</button></div>',saveText:'完成',onOpen:function(){$('#cp1').onclick=function(){copyText(shareUrl(code))};$('#cp2').onclick=function(){copyText(code)}}});
+}
+function viewLinks(title,out){
+  var body='<div class="notice"><span>🔗</span><div><b>分发说明：</b>复制整条链接发给学生，或只发 5 位任务码让学生在自己端输入。链接只在当前浏览器所在设备的数据范围内演示；正式跨设备分发需部署到公网并使用服务端存储。</div></div>'+
+  '<div class="card pad" style="padding:0;overflow:hidden"><table><thead><tr><th>任务码</th><th>对应任务</th><th>课次</th><th>状态</th><th>链接</th><th style="text-align:right">操作</th></tr></thead><tbody>'+DB.links.map(function(l){
+    var t=taskById(l.taskId),le=lessonById(l.lessonId);
+    return '<tr><td><b style="font-family:ui-monospace,monospace;font-size:14px">'+esc(l.token)+'</b></td><td>'+esc(t?t.title:'任务已删除')+' '+(t?typeBadge(t.type):'')+'</td><td>'+esc(le?le.code:'—')+'</td><td>'+statusBadge(l.status)+'</td><td class="small muted">'+esc(shareUrl(l.token)).slice(0,48)+'…</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-copy="'+l.token+'">复制</button> <button class="btn sm" data-open="'+l.token+'">预览</button> <button class="btn sm" data-toggle="'+l.token+'">'+(l.status==='active'?'停用':'启用')+'</button></td></tr>';
+  }).join('')+'</tbody></table></div>'+
+  '<div class="section-title"><h2>为任务生成新链接</h2></div><div class="card pad"><div class="row"><select id="link-task" style="max-width:420px"><option value="">选择任务</option>'+DB.tasks.map(function(t){return '<option value="'+t.id+'">'+esc(lessonById(t.lessonId)?lessonById(t.lessonId).code:'')+' · '+esc(t.title)+'</option>'}).join('')+'</select><button class="btn primary" id="gen-link">生成任务码与链接</button></div></div>';
+  out(body);
+  $$('[data-copy]').forEach(function(b){b.onclick=function(){copyText(shareUrl(b.getAttribute('data-copy')))}});
+  $$('[data-open]').forEach(function(b){b.onclick=function(){window.open(shareUrl(b.getAttribute('data-open')),'_blank')}});
+  $$('[data-toggle]').forEach(function(b){b.onclick=function(){var l=linkByToken(b.getAttribute('data-toggle'));l.status=l.status==='active'?'disabled':'active';saveDB();toast(l.status==='active'?'链接已启用':'链接已停用');render()}});
+  $('#gen-link').onclick=function(){var tid=$('#link-task').value;if(!tid)return toast('请先选择任务');linkPanel(tid)};
+}
+
+/* ---------- 学习记录 ---------- */
+function attemptRows(list){
+  return list.length?'<table><thead><tr><th>学生</th><th>课次</th><th>任务类型</th><th>提交时间</th><th>用时</th><th>分数</th><th>状态</th><th style="text-align:right">操作</th></tr></thead><tbody>'+list.map(function(a){
+    var t=taskById(a.taskId),l=lessonById(a.lessonId);
+    return '<tr><td><b>'+esc(studentName(a.studentId))+'</b></td><td>'+esc(l?l.code:'—')+'</td><td>'+typeBadge(t?t.type:'')+'</td><td class="small muted">'+(a.status==='submitted'?fmt(a.submittedAt):'未提交')+'</td><td class="small">'+dur(a.durationSec)+'</td><td>'+(a.score!=null?'<b>'+a.score+'</b>':'—')+'</td><td>'+statusBadge(a.status)+'</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" data-detail="'+a.id+'">查看互动</button> <button class="btn sm" data-arch="'+a.id+'">'+(a.archived?'取消归档':'归档')+'</button></td></tr>';
+  }).join('')+'</tbody></table>':'<div class="empty"><div class="big">◷</div>没有符合条件的记录</div>';
+}
+function bindAttemptRows(){
+  $$('[data-detail]').forEach(function(b){b.onclick=function(){showAttempt(b.getAttribute('data-detail'))}});
+  $$('[data-arch]').forEach(function(b){b.onclick=function(){var a=DB.attempts.filter(function(x){return x.id===b.getAttribute('data-arch')})[0];a.archived=!a.archived;saveDB();toast(a.archived?'已归档':'已移出归档');render()}});
+}
+function viewRecords(title,out){
+  var body='<div class="toolbar"><select id="rec-lesson"><option value="">全部课次</option>'+DB.lessons.map(function(l){return '<option value="'+l.id+'">'+esc(l.code+' '+l.title)+'</option>'}).join('')+'</select>'+
+    '<select id="rec-student"><option value="">全部学生</option>'+DB.students.map(function(s){return '<option value="'+s.id+'">'+esc(s.nickname)+'</option>'}).join('')+'</select>'+
+    '<select id="rec-status"><option value="submitted" selected>已提交</option><option value="in_progress">进行中</option><option value="">全部状态</option></select>'+
+    '<input id="rec-search" placeholder="搜索任务名称">'+
+    '<span style="flex:1"></span><button class="btn" id="export">导出 CSV</button></div>'+
+    '<div class="notice blue"><span>🔒</span><div>记录仅教师可见，学生端只能查看自己的作答。默认以昵称展示；如需导出或长期留存，请按学校规定复核用途与保存期限。</div></div>'+
+    '<div class="card pad" style="padding:0;overflow:hidden"><div id="rec-table"></div></div>';
+  out(body);
+  function draw(){
+    var lv=$('#rec-lesson').value,sv=$('#rec-student').value,st=$('#rec-status').value,kw=$('#rec-search').value.trim().toLowerCase();
+    var list=DB.attempts.filter(function(a){
+      var t=taskById(a.taskId)||{};
+      return !a.archived&&(!lv||a.lessonId===lv)&&(!sv||a.studentId===sv)&&(!st||a.status===st)&&(!kw||(t.title||'').toLowerCase().indexOf(kw)>=0);
+    }).sort(function(a,b){return (b.submittedAt||b.startedAt||'').localeCompare(a.submittedAt||a.startedAt||'')});
+    $('#rec-table').innerHTML=attemptRows(list);bindAttemptRows();
+  }
+  ['#rec-lesson','#rec-student','#rec-status','#rec-search'].forEach(function(s){$(s).addEventListener(s==='#rec-search'?'input':'change',draw)});
+  $('#export').onclick=function(){
+    var rows=[['学生','课次','任务','类型','状态','提交时间','用时秒','分数','是否归档']];
+    DB.attempts.forEach(function(a){var t=taskById(a.taskId)||{},l=lessonById(a.lessonId)||{};rows.push([studentName(a.studentId),l.code||'',t.title||'',typeName(t.type),a.status,fmt(a.submittedAt),Math.round(a.durationSec||0),a.score==null?'':a.score,a.archived?'是':'否'])});
+    var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    var blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='练习记录.csv';a.click();URL.revokeObjectURL(a.href);toast('已导出 CSV');
+  };
+  draw();
+}
+function showAttempt(id){
+  var a=DB.attempts.filter(function(x){return x.id===id})[0];if(!a)return;
+  var t=taskById(a.taskId)||{},l=lessonById(a.lessonId)||{};
+  var body='<div class="row small" style="margin-bottom:14px"><span class="badge blue">'+esc(l.code||'')+'</span>'+typeBadge(t.type)+statusBadge(a.status)+'<span class="muted">学生：'+esc(studentName(a.studentId))+' · 开始 '+fmt(a.startedAt)+' · 提交 '+fmt(a.submittedAt)+' · 用时 '+dur(a.durationSec)+'</span></div>'+
+    '<div class="card pad" style="background:var(--surface-2)"><b>任务：'+esc(t.title)+'</b><div class="small muted" style="margin-top:5px">'+esc(t.prompt||'')+'</div></div>';
+  if(t.type==='speaking'){
+    body+='<div class="section-title"><h2>对话记录</h2></div><div class="chat">'+a.turns.map(function(x){return '<div class="bubble '+(x.role==='agent'?'agent':'me')+'"><span class="meta">'+(x.role==='agent'?'智能体':'学生 '+esc(studentName(a.studentId))+(x.source==='voice'?' · 语音':''))+' · '+fmt(x.ts)+'</span>'+esc(x.text)+'</div>'}).join('')+'</div>';
+  }else if(t.type==='reading'){
+    body+='<div class="section-title"><h2>作答明细</h2></div>'+(t.questions||[]).map(function(q,i){return '<div class="qitem"><div class="qt">'+(i+1)+'. '+esc(q.text)+'</div><div class="small">你的答案：<b>'+esc(a.answers&&a.answers[q.id]!=null?(q.type==='choice'?(q.options[parseInt(a.answers[q.id],10)]||a.answers[q.id]):a.answers[q.id]):'未作答')+'</b></div><div class="small muted" style="margin-top:5px">解析：'+esc(q.explanation||'—')+'</div></div>'}).join('');
+  }else{
+    body+='<div class="section-title"><h2>提交文本</h2></div><div class="material">'+esc(a.responseText||'未提交')+'</div>';
+  }
+  if(a.feedback){
+    body+='<div class="section-title"><h2>智能体反馈（演示）</h2><span class="badge amber">规则模拟</span></div><div class="card pad"><div class="result-hero"><div class="score-ring" id="ring"></div><div><b style="font-size:15px">'+esc(a.feedback.summary)+'</b><div class="small muted" style="margin-top:4px">演示反馈仅供课堂练习参考，不代表正式评分。</div></div></div>'+
+      '<div style="margin-top:16px">'+Object.keys(a.dimensions||{}).map(function(k){var v=a.dimensions[k];return '<div class="dim"><div class="name">'+esc(k)+'</div><div class="bar"><i style="width:'+v+'%"></i></div><div class="num">'+v+'</div></div>'}).join('')+'</div>'+
+      '<div class="split" style="margin-top:14px"><div><b class="small">做得好的地方</b><ul class="small muted">'+(a.feedback.strengths||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><b class="small">下一步建议</b><ul class="small muted">'+(a.feedback.suggestions||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></div>';
+  }
+  body+='<div class="section-title"><h2>教师批注</h2></div><div class="field"><textarea id="teacher-note" placeholder="写下给学生的评语（仅教师可见）">'+esc(a.teacherNote||'')+'</textarea></div>';
+  openModal({title:'互动记录详情',body:body,saveText:'保存批注',onOpen:function(){var ring=$('#ring');if(ring){var deg=Math.round((a.score||0)*3.6);ring.style.background='conic-gradient(var(--primary) '+deg+'deg,var(--line) '+deg+'deg)'}},onSave:function(){a.teacherNote=$('#teacher-note').value.trim();saveDB();toast('批注已保存');render()}});
+}
+
+/* ---------- 归档 ---------- */
+function viewArchive(title,out){
+  var archived=DB.attempts.filter(function(a){return a.archived});
+  var mode='lesson';
+  var body='<div class="notice"><span>▣</span><div>归档用于按课次或学生整理历史记录。归档记录不出现在日常记录列表，可随时取消归档。</div></div>'+
+    '<div class="tabs"><button class="tab active" data-mode="lesson">按课次归档</button><button class="tab" data-mode="student">按学生归档</button></div>'+
+    '<div id="arch-body"></div>';
+  out(body);
+  function draw(){
+    $$('.tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-mode')===mode)});
+    var groups={};
+    archived.forEach(function(a){var k=mode==='lesson'?(lessonById(a.lessonId)?lessonById(a.lessonId).code+' '+lessonById(a.lessonId).title:'未知课次'):studentName(a.studentId);(groups[k]=groups[k]||[]).push(a)});
+    var keys=Object.keys(groups);
+    $('#arch-body').innerHTML=keys.length?keys.map(function(k){
+      var list=groups[k];
+      return '<details class="arch-group" open><summary class="arch-head"><span>'+esc(k)+'</span><span class="badge">'+list.length+' 条记录</span></summary><div style="padding:4px 0">'+attemptRows(list)+'</div></details>';
+    }).join(''):'<div class="card empty"><div class="big">▣</div>暂无归档记录。可在「学习记录」中点击归档。</div>';
+    bindAttemptRows();
+  }
+  $$('.tab').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-mode');draw()}});
+  draw();
+}
+
+/* ---------- 平台说明（设计蓝图） ---------- */
+function viewSpec(title,out){
+  var body='<div class="spec card pad">'+
+  '<h3>一、页面结构与优先级</h3><table class="spec-table"><thead><tr><th>端</th><th>页面 / 模块</th><th>内容要素</th><th>优先级</th></tr></thead><tbody>'+
+  '<tr><td>公共</td><td>入口页</td><td>教师端入口、学生任务码入口、演示版边界说明</td><td>P0</td></tr>'+
+  '<tr><td>教师端</td><td>教学总览</td><td>操作三步引导、课次/任务/学生/待查看统计、最近提交</td><td>P0</td></tr>'+
+  '<tr><td>教师端</td><td>课次管理</td><td>课次编号/名称/学期/目标/状态、任务数与提交数、编辑删除</td><td>P0</td></tr>'+
+  '<tr><td>教师端</td><td>练习任务</td><td>按课次与类型筛选、题干/要求/材料/追问/阅读题、发布下线</td><td>P0</td></tr>'+
+  '<tr><td>教师端</td><td>分享链接</td><td>任务码、完整链接、复制/预览/停用、新链接生成</td><td>P0</td></tr>'+
+  '<tr><td>教师端</td><td>学习记录</td><td>课次/学生/状态/关键词筛选、提交时间与用时、互动详情、教师批注、CSV 导出</td><td>P0</td></tr>'+
+  '<tr><td>教师端</td><td>记录归档</td><td>按课次 / 按学生分组归档、取消归档</td><td>P1</td></tr>'+
+  '<tr><td>教师端</td><td>平台说明</td><td>页面结构、数据字段、权限矩阵、接入边界、素材清单</td><td>P2</td></tr>'+
+  '<tr><td>学生端</td><td>任务进入页</td><td>任务名称/类型/要求、昵称输入、信息用途与查看范围提示、开始按钮</td><td>P0</td></tr>'+
+  '<tr><td>学生端</td><td>口语工作台</td><td>智能体追问气泡、语音/文字作答、轮次进度、提交与演示反馈</td><td>P0</td></tr>'+
+  '<tr><td>学生端</td><td>阅读工作台</td><td>短文材料、选择题/简答题、逐题解析、提交与演示反馈</td><td>P0</td></tr>'+
+  '<tr><td>学生端</td><td>写作工作台</td><td>题干与要求清单、字数统计、文本提交、逐项批改演示反馈</td><td>P0</td></tr>'+
+  '</tbody></table>'+
+
+  '<h3>二、核心功能</h3><p>教师按课次创建与发布练习，配置三类任务要求，一键生成任务码与可分享链接；学生无需注册，凭链接或任务码进入对应任务完成互动并提交；教师可按课次、学生、状态、关键词筛选记录，查看完整对话/答案/作文与智能体反馈，写批注、归档与导出。所有互动在本地即时保存，刷新页面不丢失。</p>'+
+
+  '<h3>三、数据字段</h3><table class="spec-table"><thead><tr><th>实体</th><th>字段</th><th>说明</th></tr></thead><tbody>'+
+  '<tr><td>课次 Lesson</td><td>id, teacherId, code, title, term, description, status, createdAt, publishedAt</td><td>status：draft / published</td></tr>'+
+  '<tr><td>任务 Task</td><td>id, lessonId, type, title, prompt, material, requirements[], keywords[], questions[], targetTurns, minChars, status, createdAt</td><td>type：speaking / reading / writing；questions 存储追问或阅读题</td></tr>'+
+  '<tr><td>链接 Link</td><td>token, taskId, lessonId, status, expiresAt, createdAt</td><td>token 即任务码；status：active / disabled</td></tr>'+
+  '<tr><td>学生 Student</td><td>id, nickname, nativeLang, consent, createdAt</td><td>仅收集昵称；不强制真实姓名与联系方式</td></tr>'+
+  '<tr><td>互动记录 Attempt</td><td>id, taskId, lessonId, linkToken, studentId, status, startedAt, submittedAt, durationSec, turns[], answers{}, responseText, score, dimensions{}, feedback{}, archived, teacherNote</td><td>turns 记录口语对话；answers 记录阅读作答；responseText 记录作文</td></tr>'+
+  '</tbody></table>'+
+
+  '<h3>四、权限控制</h3><table class="spec-table"><thead><tr><th>角色</th><th>可见 / 可操作</th><th>不可见 / 禁止</th></tr></thead><tbody>'+
+  '<tr><td>教师</td><td>本人课次、任务、链接、全部学生的记录；可发布、停用、批注、归档、导出</td><td>无跨教师数据（正式版按 teacherId 隔离）</td></tr>'+
+  '<tr><td>学生</td><td>凭有效任务码进入对应任务；仅可查看与修改本人本次互动记录；提交后查看本人反馈</td><td>不可进入教师端；不可查看其他学生记录；不可修改任务与链接</td></tr>'+
+  '<tr><td>未登录访问</td><td>仅入口页与学生任务进入页</td><td>不可直接访问任何工作台与记录页面</td></tr>'+
+  '</tbody></table><p class="small muted">当前版本通过本地会话切换角色演示权限边界，不等于真实身份认证；正式部署必须改为服务端登录鉴权与对象归属校验，不能只信任前端传入的身份。</p>'+
+
+  '<h3>五、智能体与数据边界</h3><p>当前版本的评分与反馈由页面内的规则引擎生成（关键词覆盖、篇幅、轮次、答对率等），界面明确标注“演示反馈”。正式接入大模型时，应由服务端代理模型调用：前端只提交任务与学生作答，服务端返回结构化分数与反馈；模型密钥不得放在网页中。若有不满 14 周岁学生，收集昵称与作答前需以显著方式告知监护人用途、查看范围与留存期限，并取得同意；本平台默认不收集真实姓名、联系方式与-face 照片。</p>'+
+
+  '<h3>六、素材清单（教师准备）</h3><p><b>文字类：</b>课次名称与目标、任务说明、任务要求、评分关键词。<br><b>口语：</b>3—5 个追问问题。<br><b>阅读：</b>短文原文、选择题选项与答案、简答题得分要点与解析。<br><b>写作：</b>作文题目、最低字数与结构要求。<br><b>无需准备：</b>照片、视频、学生名单文件（学生以昵称自助进入）。</p>'+
+
+  '<h3>七、日常维护</h3><p>每次上课前：复制上节课任务的新链接或为新课次生成链接 → 发布任务 → 分发任务码。课后：在「学习记录」按课次筛选，查看提交与反馈，写批注；学期末按课次或学生归档并导出 CSV 留档。</p>'+
+  '</div>';
+  out(body);
+}
+
+/* ============================ 学生端 ============================ */
+function renderJoin(token){
+  var lk=linkByToken(String(token||'').toUpperCase());
+  if(!lk||lk.status!=='active')return badJoin('任务码无效或已停用','请向老师确认任务码（5 位字符，如 CN101）。任务被下线或链接被停用后，学生将无法进入。');
+  var t=taskById(lk.taskId);
+  if(!t||t.status!=='published')return badJoin('任务尚未开放','该练习可能还是草稿或已被老师下线，请稍后再试。');
+  var le=lessonById(lk.lessonId);
+  $('#app').innerHTML='<div class="login-wrap"><div class="card join-card">'+
+    '<div class="row" style="justify-content:space-between;align-items:center"><span class="badge blue">'+esc(le?le.code:'')+'</span>'+typeBadge(t.type)+'</div>'+
+    '<h1 style="font-size:21px;margin-top:14px">'+esc(t.title)+'</h1><p class="muted small" style="margin:6px 0 16px">'+esc(le?le.title:'')+' · '+esc(t.prompt)+'</p>'+
+    '<div class="card pad" style="background:var(--surface-2)"><b class="small">本次任务要求</b><ul class="small muted" style="margin:6px 0 0;padding-left:18px">'+(t.requirements||[]).map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ul></div>'+
+    '<div class="field" style="margin-top:18px"><label>你的昵称 *</label><input id="s-nick" maxlength="16" placeholder="如 小林 / Anna" value="'+escAttr(SESSION&&SESSION.role==='student'?studentName(SESSION.studentId):'')+'"><div class="hint">建议用昵称，不需要填写真实姓名。</div></div>'+
+    '<div class="field"><label>母语（选填）</label><input id="s-lang" maxlength="16" placeholder="如 日语 / English"></div>'+
+    '<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:12px 0 18px"><input type="checkbox" id="s-consent" style="width:auto;margin-top:3px" checked><span>我已知悉：本次作答记录仅由授课教师用于学习反馈，以昵称展示；可请求删除本人记录。如未满 14 周岁，请在监护人知晓下参加。</span></label>'+
+    '<button class="btn teal" id="s-start" style="width:100%;padding:11px">开始练习 →</button>'+
+    '<div class="center-note">遇到问题？请向老师确认任务码或重新打开链接。</div></div></div>';
+  $('#s-start').onclick=function(){
+    var nick=$('#s-nick').value.trim();
+    if(!nick)return toast('请填写昵称');
+    if(!$('#s-consent').checked)return toast('请先确认信息用途说明');
+    var stu=DB.students.filter(function(s){return s.nickname===nick})[0];
+    if(!stu){stu={id:uid('student'),nickname:nick,nativeLang:$('#s-lang').value.trim(),consent:true,createdAt:iso()};DB.students.push(stu)}
+    var a={id:uid('attempt'),taskId:t.id,lessonId:lk.lessonId,linkToken:lk.token,studentId:stu.id,status:'in_progress',startedAt:iso(),submittedAt:null,durationSec:0,
+      turns:[],answers:{},responseText:'',score:null,dimensions:null,feedback:null,archived:false,teacherNote:''};
+    if(t.type==='speaking')a.turns=[{role:'agent',text:t.questions[0]||t.prompt,ts:iso()}];
+    DB.attempts.unshift(a);saveDB();
+    SESSION={role:'student',studentId:stu.id,attemptId:a.id};saveSess();go('task/'+a.id);
+  };
+}
+function badJoin(title,desc){
+  $('#app').innerHTML='<div class="login-wrap"><div class="card join-card" style="text-align:center"><div style="font-size:36px">⚠️</div><h1 style="font-size:19px;margin:12px 0">'+esc(title)+'</h1><p class="muted small">'+esc(desc)+'</p><a class="btn" href="#/">返回首页</a></div></div>';
+}
+function studentAttempt(id){
+  var a=DB.attempts.filter(function(x){return x.id===id})[0];
+  if(!a||!SESSION||SESSION.role!=='student'||SESSION.studentId!==a.studentId)return null;
+  return a;
+}
+function renderWorkspace(id){
+  var a=studentAttempt(id);
+  if(!a)return badJoin('无法访问该练习','练习记录不存在，或当前身份与记录不匹配。请使用老师分享的链接重新进入。');
+  var t=taskById(a.taskId);
+  if(!t)return badJoin('任务不存在','请联系老师重新生成链接。');
+  if(a.status==='submitted')return renderDone(a,t);
+  var le=lessonById(a.lessonId);
+  var head='<div class="topbar"><div><h1>'+esc(t.title)+'</h1><div class="crumb">'+esc(le?le.code+' '+le.title:'')+' · '+typeName(t.type)+' · '+esc(studentName(a.studentId))+'</div></div>'+
+    '<div class="row"><span class="badge" id="timer">用时 0 分 00 秒</span><button class="btn sm" id="quit">退出</button><button class="btn primary sm" id="submit-all">提交练习</button></div></div>';
+  var body='<div class="notice blue"><span>✎</span><div><b>任务要求：</b>'+(t.requirements||[]).map(function(r){return esc(r)}).join('　·　')+'</div></div><div id="ws-body"></div>';
+  $('#app').innerHTML='<div class="main">'+head+'<div class="content">'+body+'</div></div>';
+  timer=setInterval(function(){if(a.status==='submitted')return;a.durationSec=Math.floor((Date.now()-new Date(a.startedAt).getTime())/1000);var el=$('#timer');if(el)el.textContent='用时 '+dur(a.durationSec)},1000);
+  $('#quit').onclick=function(){if(confirm('退出后本次进度会保留，下次可用同一链接继续（以本机记录为准）。确定退出？')){SESSION=null;saveSess();go('')}};
+  $('#submit-all').onclick=function(){
+    if(t.type==='speaking'&&a.turns.filter(function(x){return x.role==='student'}).length===0)return toast('请先完成至少一轮作答');
+    if(t.type==='reading'&&t.questions.some(function(q){return a.answers[q.id]==null||a.answers[q.id]===''}))return toast('请完成全部题目');
+    if(t.type==='writing'&&String(a.responseText||'').trim().length<10)return toast('请至少写 10 个字再提交');
+    if(!confirm('确认提交？提交后将生成反馈，不能继续修改作答。'))return;
+    finishAttempt(a,t);
+  };
+  if(t.type==='speaking')renderSpeaking(a,t);
+  if(t.type==='reading')renderReading(a,t);
+  if(t.type==='writing')renderWriting(a,t);
+}
+function finishAttempt(a,t){
+  var r=t.type==='speaking'?evalSpeaking(t,a.turns):t.type==='reading'?evalReading(t,a.answers):evalWriting(t,a.responseText);
+  a.status='submitted';a.submittedAt=iso();a.durationSec=Math.floor((Date.now()-new Date(a.startedAt).getTime())/1000);
+  a.score=r.score;a.dimensions=r.dimensions;a.feedback=r.feedback;saveDB();render();
+}
+function renderSpeaking(a,t){
+  var target=t.targetTurns||3;
+  var done=a.turns.filter(function(x){return x.role==='student'}).length;
+  $('#ws-body').innerHTML='<div class="card pad"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><b>与中文智能体对话</b><span class="badge teal">已完成 '+done+' / '+target+' 轮</span></div>'+
+    '<div class="chat" id="chat">'+a.turns.map(function(x){return '<div class="bubble '+(x.role==='agent'?'agent':'me')+'"><span class="meta">'+(x.role==='agent'?'智能体':'我'+(x.source==='voice'?' · 语音':''))+'</span>'+esc(x.text)+'</div>'}).join('')+'</div>'+
+    '<div class="composer"><button class="mic" id="mic" title="语音作答">🎤</button><textarea id="speak-input" placeholder="说出或输入你的回答…"></textarea><button class="btn teal" id="send">发送</button></div>'+
+    '<div class="small muted" id="mic-hint" style="margin-top:7px">点击麦克风可用中文语音识别；若浏览器不支持，请直接输入文字。</div></div>';
+  var chat=$('#chat');chat.scrollTop=chat.scrollHeight;
+  function pushAgent(text){a.turns.push({role:'agent',text:text,ts:iso()});saveDB();drawChat()}
+  function drawChat(){
+    $('#chat').innerHTML=a.turns.map(function(x){return '<div class="bubble '+(x.role==='agent'?'agent':'me')+'"><span class="meta">'+(x.role==='agent'?'智能体':'我'+(x.source==='voice'?' · 语音':''))+'</span>'+esc(x.text)+'</div>'}).join('');
+    $('#chat').scrollTop=$('#chat').scrollHeight;
+    var badge=$('.badge.teal');if(badge)badge.textContent='已完成 '+a.turns.filter(function(x){return x.role==='student'}).length+' / '+target+' 轮';
+  }
+  $('#send').onclick=function(){
+    var txt=$('#speak-input').value.trim();if(!txt)return toast('请先输入或说出回答');
+    a.turns.push({role:'student',text:txt,source:'text',ts:iso()});$('#speak-input').value='';saveDB();drawChat();
+    var n=a.turns.filter(function(x){return x.role==='student'}).length;
+    if(n<target){var q=t.questions[n]||t.questions[t.questions.length-1]||'能再说说你的想法吗？';setTimeout(function(){pushAgent(q)},450)}
+    else pushAgent('已收到你的全部回答。可以点击右上角「提交练习」查看反馈。');
+  };
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)$('#mic-hint').textContent='当前浏览器不支持语音识别，请直接输入文字作答（不影响练习）。';
+  var rec=null;
+  $('#mic').onclick=function(){
+    if(!SR)return toast('当前浏览器不支持语音识别，请输入文字');
+    var btn=$('#mic');
+    if(rec){rec.stop();return}
+    rec=new SR();rec.lang='zh-CN';rec.interimResults=false;rec.maxAlternatives=1;
+    btn.classList.add('rec');btn.textContent='⏹';$('#mic-hint').textContent='正在聆听…请说中文';
+    rec.onresult=function(e){var txt=e.results[0][0].transcript;$('#speak-input').value=$('#speak-input').value?$('#speak-input').value+' '+txt:txt;$('#mic-hint').textContent='已识别：'+txt};
+    rec.onerror=function(e){$('#mic-hint').textContent='识别失败（'+e.error+'），请改用文字输入'};
+    rec.onend=function(){rec=null;btn.classList.remove('rec');btn.textContent='🎤'};
+    try{rec.start()}catch(e){rec=null;btn.classList.remove('rec');btn.textContent='🎤';toast('麦克风启动失败')}
+  };
+}
+function renderReading(a,t){
+  var html='<div class="grid split"><div><div class="section-title"><h2>阅读材料</h2></div><div class="material">'+esc(t.material)+'</div></div>'+
+  '<div><div class="section-title"><h2>回答问题</h2></div>';
+  t.questions.forEach(function(q,i){
+    html+='<div class="qitem"><div class="qt">'+(i+1)+'. '+esc(q.text)+'</div>';
+    if(q.type==='choice'){
+      (q.options||[]).forEach(function(op,j){html+='<label class="opt"><input type="radio" name="'+q.id+'" value="'+j+'" '+(String(a.answers[q.id])===String(j)?'checked':'')+'><span>'+esc(op)+'</span></label>'});
+    }else{
+      html+='<textarea data-q="'+q.id+'" placeholder="用自己的话回答">'+esc(a.answers[q.id]||'')+'</textarea>';
+    }
+    html+='</div>';
+  });
+  html+='</div></div>';
+  $('#ws-body').innerHTML=html;
+  $$('input[type=radio]','#ws-body').forEach(function(el){el.onchange=function(){a.answers[el.name]=el.value;saveDB()}});
+  $$('textarea[data-q]','#ws-body').forEach(function(el){el.oninput=function(){a.answers[el.getAttribute('data-q')]=el.value;saveDB()}});
+}
+function renderWriting(a,t){
+  $('#ws-body').innerHTML='<div class="grid split"><div><div class="section-title"><h2>写作题目</h2></div><div class="card pad"><b style="font-size:15px">'+esc(t.title)+'</b><p>'+esc(t.prompt)+'</p><div class="small muted"><b>要求：</b><br>'+(t.requirements||[]).map(function(r){return '· '+esc(r)}).join('<br>')+'</div></div></div>'+
+    '<div><div class="section-title"><h2>我的作文</h2><span class="badge" id="wcount">0 字</span></div><textarea id="write-input" style="min-height:330px" placeholder="在这里写你的短文…">'+esc(a.responseText||'')+'</textarea><div class="small muted" style="margin-top:6px">内容自动保存在本机；提交后不可修改。</div></div></div>';
+  var inp=$('#write-input');
+  function upd(){var n=inp.value.replace(/\s/g,'').length;$('#wcount').textContent=n+' 字';$('#wcount').className='badge '+(t.minChars&&n>=t.minChars?'green':'amber')}
+  inp.oninput=function(){a.responseText=inp.value;saveDB();upd()};upd();
+}
+function renderDone(a,t){
+  var f=a.feedback||{},dims=a.dimensions||{};
+  $('#app').innerHTML='<div class="main"><div class="topbar"><div><h1>练习已完成</h1><div class="crumb">'+esc(t.title)+' · '+esc(studentName(a.studentId))+'</div></div><a class="btn sm" href="#/">返回首页</a></div><div class="content">'+
+    '<div class="card pad"><div class="result-hero"><div class="score-ring" id="ring2"></div><div><h2 style="font-size:18px">'+esc(f.summary||'已完成，感谢你的参与！')+'</h2><div class="small muted" style="margin-top:5px">提交时间 '+fmt(a.submittedAt)+' · 用时 '+dur(a.durationSec)+' · <b>演示反馈</b>（规则模拟，非正式评分）</div></div></div>'+
+    '<div style="margin-top:18px">'+Object.keys(dims).map(function(k){return '<div class="dim"><div class="name">'+esc(k)+'</div><div class="bar"><i style="width:'+dims[k]+'%"></i></div><div class="num">'+dims[k]+'</div></div>'}).join('')+'</div>'+
+    '<div class="split" style="margin-top:16px"><div class="card pad" style="background:var(--green-soft)"><b class="small">做得好的地方</b><ul class="small">'+(f.strengths||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div class="card pad" style="background:var(--amber-soft)"><b class="small">下一步建议</b><ul class="small">'+(f.suggestions||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>'+
+    (f.details?'<div class="section-title"><h2>逐题解析</h2></div><div class="card pad">'+f.details.map(function(x){return '<div class="small" style="margin-bottom:7px"><span class="badge '+(x.ok?'green':'red')+'">'+(x.ok?'答对':'再看一看')+'</span> '+esc(x.q)+'：'+esc(x.text)+'</div>'}).join('')+'</div>':'')+
+    '</div></div></div>';
+  var ring=$('#ring2');if(ring){var deg=Math.round((a.score||0)*3.6);ring.style.background='conic-gradient(var(--primary) '+deg+'deg,var(--line) '+deg+'deg)'}
+}
+
+render();
+})();
+</script>
+</body>
+</html>
