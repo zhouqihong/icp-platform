@@ -1,0 +1,15 @@
+{
+  "name": "international-chinese-practice-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "面向国际中文教师与留学生的双端智能练习平台：教师桌面端 + 学生手机端",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "reset": "node scripts/reset-data.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
