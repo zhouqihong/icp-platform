@@ -97,23 +97,60 @@ function renderWorkspace(){
 function bubbles(turns){return turns.map(function(t){return '<div class="bubble '+(t.role==='agent'?'agent':'me')+'"><span class="meta">'+(t.role==='agent'?'中文智能体':'我'+(t.source==='voice'?' · 语音':''))+'</span>'+esc(t.text)+'</div>'}).join('')}
 function drawSpeaking(){
   var s=submission;
-  E('#work').innerHTML='<div class="card"><h2>与智能体对话</h2><div class="chat" id="chat"></div><div class="composer"><button class="mic" id="mic" title="语音作答">🎤</button><textarea id="say" placeholder="说出或输入你的回答…"></textarea><button class="send" id="send">发送</button></div><div class="muted tiny" id="hint" style="margin-top:7px">点击麦克风可用中文语音识别；不支持时请直接输入文字。</div></div>';
+  E('#work').innerHTML='<div class="card"><h2>与智能体对话</h2><div class="chat" id="chat"></div><div class="composer"><button class="mic" id="mic" title="点击开始或停止语音识别">🎤</button><textarea id="say" placeholder="点击麦克风说话，或直接输入文字…"></textarea><button class="send" id="send">发送</button></div><div class="muted tiny" id="hint" style="margin-top:7px"></div></div>';
   function redraw(){var box=E('#chat');box.innerHTML=bubbles(submission.turns);box.scrollTop=box.scrollHeight}
+  var voiceUsed=false;
   E('#send').onclick=async function(){
     var text=E('#say').value.trim();if(!text)return toast('请先输入或说出回答');
-    try{var r=await api('/api/student/turn',{method:'POST',body:{text:text}});submission.turns=r.turns;E('#say').value='';redraw()}catch(e){toast(e.message)}
+    try{var r=await api('/api/student/turn',{method:'POST',body:{text:text,source:voiceUsed?'voice':'text'}});submission.turns=r.turns;E('#say').value='';voiceUsed=false;redraw()}catch(e){toast(e.message)}
   };
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
-  if(!SR)E('#hint').textContent='当前浏览器不支持语音识别，请直接输入文字作答。';
-  E('#mic').onclick=function(){
-    if(!SR)return toast('请使用文字输入');
-    if(rec){rec.stop();return}
-    rec=new SR();rec.lang='zh-CN';rec.interimResults=false;var mic=E('#mic');mic.classList.add('rec');E('#hint').textContent='正在聆听，请说中文…';
-    rec.onresult=function(e){var txt=e.results[0][0].transcript;E('#say').value=E('#say').value?E('#say').value+' '+txt:txt;E('#hint').textContent='已识别：'+txt};
-    rec.onerror=function(e){E('#hint').textContent='识别失败（'+e.error+'），请改用文字'};
-    rec.onend=function(){rec=null;mic.classList.remove('rec')};
-    try{rec.start()}catch(e){rec=null;mic.classList.remove('rec');toast('麦克风启动失败')}
-  };
+
+  /* 手机语音识别：点击开始，实时转写，再次点击结束；静音 6 秒自动结束。
+     Web Speech API 需要 HTTPS 或 localhost，非安全上下文时给出明确提示并可继续文字作答。 */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var rec=null,listening=false,silenceTimer=null,hadError=false;
+  function hint(t){var el=E('#hint');if(el)el.textContent=t}
+  function setMic(on){var m=E('#mic');if(!m)return;m.classList.toggle('rec',on);m.textContent=on?'⏹':'🎤'}
+  function defaultHint(){
+    if(!SR)return '当前浏览器不支持语音识别，请直接输入文字作答。';
+    if(!window.isSecureContext)return '手机使用语音识别需要 HTTPS 页面；请改用在线演示链接，或直接输入文字。';
+    return '点击麦克风开始说话，再次点击结束；也可以直接输入文字。';
+  }
+  hint(defaultHint());
+  function stop(){if(rec){try{rec.stop()}catch(e){}}}
+  function start(){
+    if(!SR)return toast('浏览器不支持语音识别，请输入文字');
+    if(!window.isSecureContext)return toast('请在 HTTPS 页面使用语音识别');
+    hadError=false;rec=new SR();
+    rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+    var finalText='';
+    rec.onstart=function(){listening=true;setMic(true);hint('正在聆听…请说中文，说完点击 ⏹ 结束')};
+    rec.onresult=function(e){
+      var interim='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        var item=e.results[i];
+        if(item.isFinal)finalText+=item[0].transcript;else interim+=item[0].transcript;
+      }
+      hint(interim?'识别中：'+interim:'正在聆听…');
+      clearTimeout(silenceTimer);
+      silenceTimer=setTimeout(function(){if(listening)stop()},6000);
+    };
+    rec.onerror=function(e){
+      hadError=true;
+      var msg={'not-allowed':'麦克风权限被拒绝，请在浏览器设置中允许麦克风','service-not-allowed':'语音服务不可用，请检查浏览器设置','no-speech':'没有识别到语音，请再说一次','network':'网络异常，语音识别失败，请改用文字输入','aborted':'已停止识别'};
+      hint(msg[e.error]||('语音识别失败（'+e.error+'），请改用文字输入'));
+      listening=false;setMic(false);
+    };
+    rec.onend=function(){
+      listening=false;setMic(false);clearTimeout(silenceTimer);
+      if(finalText&&!hadError){
+        var inp=E('#say');inp.value=inp.value?inp.value+' '+finalText:finalText;voiceUsed=true;
+        hint('已识别：'+finalText+'　可修改后发送');
+      }else if(!hadError)hint(defaultHint());
+    };
+    try{rec.start()}catch(e){listening=false;setMic(false);hint('麦克风启动失败，请改用文字输入')}
+  }
+  E('#mic').onclick=function(){if(listening)stop();else start()};
   redraw();
 }
 function drawReading(){

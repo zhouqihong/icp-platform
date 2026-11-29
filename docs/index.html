@@ -109,8 +109,9 @@ tr:hover td{background:#fbfcff}
 .bubble .meta{font-size:10px;opacity:.75;display:block;margin-bottom:3px}
 .composer{display:flex;gap:8px;align-items:flex-end;margin-top:12px}
 .composer textarea{min-height:46px;max-height:150px}
-.mic{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 12px;font-size:18px;line-height:1}
-.mic.rec{background:var(--red-soft);border-color:#fecaca;color:var(--red)}
+.mic{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:9px 12px;font-size:18px;line-height:1;touch-action:manipulation}
+.mic.rec{background:var(--red-soft);border-color:#fecaca;color:var(--red);animation:mic-pulse 1.2s infinite}
+@keyframes mic-pulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.35)}70%{box-shadow:0 0 0 10px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
 .material{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:18px;font-size:15px;line-height:2.1;white-space:pre-wrap}
 .qitem{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
 .qitem .qt{font-weight:600;margin-bottom:9px}
@@ -772,8 +773,8 @@ function renderSpeaking(a,t){
   var done=a.turns.filter(function(x){return x.role==='student'}).length;
   $('#ws-body').innerHTML='<div class="card pad"><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px"><b>与中文智能体对话</b><span class="badge teal">已完成 '+done+' / '+target+' 轮</span></div>'+
     '<div class="chat" id="chat">'+a.turns.map(function(x){return '<div class="bubble '+(x.role==='agent'?'agent':'me')+'"><span class="meta">'+(x.role==='agent'?'智能体':'我'+(x.source==='voice'?' · 语音':''))+'</span>'+esc(x.text)+'</div>'}).join('')+'</div>'+
-    '<div class="composer"><button class="mic" id="mic" title="语音作答">🎤</button><textarea id="speak-input" placeholder="说出或输入你的回答…"></textarea><button class="btn teal" id="send">发送</button></div>'+
-    '<div class="small muted" id="mic-hint" style="margin-top:7px">点击麦克风可用中文语音识别；若浏览器不支持，请直接输入文字。</div></div>';
+    '<div class="composer"><button class="mic" id="mic" title="点击开始或停止语音识别">🎤</button><textarea id="speak-input" placeholder="点击麦克风说话，或直接输入文字…"></textarea><button class="btn teal" id="send">发送</button></div>'+
+    '<div class="small muted" id="mic-hint" style="margin-top:7px"></div></div>';
   var chat=$('#chat');chat.scrollTop=chat.scrollHeight;
   function pushAgent(text){a.turns.push({role:'agent',text:text,ts:iso()});saveDB();drawChat()}
   function drawChat(){
@@ -781,27 +782,60 @@ function renderSpeaking(a,t){
     $('#chat').scrollTop=$('#chat').scrollHeight;
     var badge=$('.badge.teal');if(badge)badge.textContent='已完成 '+a.turns.filter(function(x){return x.role==='student'}).length+' / '+target+' 轮';
   }
+  var voiceUsed=false;
   $('#send').onclick=function(){
     var txt=$('#speak-input').value.trim();if(!txt)return toast('请先输入或说出回答');
-    a.turns.push({role:'student',text:txt,source:'text',ts:iso()});$('#speak-input').value='';saveDB();drawChat();
+    a.turns.push({role:'student',text:txt,source:voiceUsed?'voice':'text',ts:iso()});$('#speak-input').value='';voiceUsed=false;saveDB();drawChat();
     var n=a.turns.filter(function(x){return x.role==='student'}).length;
     if(n<target){var q=t.questions[n]||t.questions[t.questions.length-1]||'能再说说你的想法吗？';setTimeout(function(){pushAgent(q)},450)}
     else pushAgent('已收到你的全部回答。可以点击右上角「提交练习」查看反馈。');
   };
+  /* 手机语音识别：点击开始，实时转写，再次点击结束；静音 6 秒自动结束。
+     Web Speech API 需要 HTTPS 或 localhost，非安全上下文时明确提示并可继续文字作答。 */
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)$('#mic-hint').textContent='当前浏览器不支持语音识别，请直接输入文字作答（不影响练习）。';
-  var rec=null;
-  $('#mic').onclick=function(){
+  var rec=null,listening=false,silenceTimer=null,hadError=false;
+  function hint(t){$('#mic-hint').textContent=t}
+  function setMic(on){var b=$('#mic');b.classList.toggle('rec',on);b.textContent=on?'⏹':'🎤'}
+  function defaultHint(){
+    if(!SR)return '当前浏览器不支持语音识别，请直接输入文字作答（不影响练习）。';
+    if(!window.isSecureContext)return '手机使用语音识别需要 HTTPS 页面；请改用在线演示链接，或直接输入文字。';
+    return '点击麦克风开始说话，再次点击结束；也可以直接输入文字。';
+  }
+  hint(defaultHint());
+  function stop(){if(rec){try{rec.stop()}catch(e){}}}
+  function start(){
     if(!SR)return toast('当前浏览器不支持语音识别，请输入文字');
-    var btn=$('#mic');
-    if(rec){rec.stop();return}
-    rec=new SR();rec.lang='zh-CN';rec.interimResults=false;rec.maxAlternatives=1;
-    btn.classList.add('rec');btn.textContent='⏹';$('#mic-hint').textContent='正在聆听…请说中文';
-    rec.onresult=function(e){var txt=e.results[0][0].transcript;$('#speak-input').value=$('#speak-input').value?$('#speak-input').value+' '+txt:txt;$('#mic-hint').textContent='已识别：'+txt};
-    rec.onerror=function(e){$('#mic-hint').textContent='识别失败（'+e.error+'），请改用文字输入'};
-    rec.onend=function(){rec=null;btn.classList.remove('rec');btn.textContent='🎤'};
-    try{rec.start()}catch(e){rec=null;btn.classList.remove('rec');btn.textContent='🎤';toast('麦克风启动失败')}
-  };
+    if(!window.isSecureContext)return toast('请在 HTTPS 页面使用语音识别');
+    hadError=false;rec=new SR();
+    rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+    var finalText='';
+    rec.onstart=function(){listening=true;setMic(true);hint('正在聆听…请说中文，说完点击 ⏹ 结束')};
+    rec.onresult=function(e){
+      var interim='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        var item=e.results[i];
+        if(item.isFinal)finalText+=item[0].transcript;else interim+=item[0].transcript;
+      }
+      hint(interim?'识别中：'+interim:'正在聆听…');
+      clearTimeout(silenceTimer);
+      silenceTimer=setTimeout(function(){if(listening)stop()},6000);
+    };
+    rec.onerror=function(e){
+      hadError=true;
+      var msg={'not-allowed':'麦克风权限被拒绝，请在浏览器设置中允许麦克风','service-not-allowed':'语音服务不可用，请检查浏览器设置','no-speech':'没有识别到语音，请再说一次','network':'网络异常，语音识别失败，请改用文字输入','aborted':'已停止识别'};
+      hint(msg[e.error]||('语音识别失败（'+e.error+'），请改用文字输入'));
+      listening=false;setMic(false);
+    };
+    rec.onend=function(){
+      listening=false;setMic(false);clearTimeout(silenceTimer);
+      if(finalText&&!hadError){
+        var inp=$('#speak-input');inp.value=inp.value?inp.value+' '+finalText:finalText;voiceUsed=true;
+        hint('已识别：'+finalText+'　可修改后发送');
+      }else if(!hadError)hint(defaultHint());
+    };
+    try{rec.start()}catch(e){listening=false;setMic(false);hint('麦克风启动失败，请改用文字输入')}
+  }
+  $('#mic').onclick=function(){if(listening)stop();else start()};
 }
 function renderReading(a,t){
   var html='<div class="grid split"><div><div class="section-title"><h2>阅读材料</h2></div><div class="material">'+esc(t.material)+'</div></div>'+
